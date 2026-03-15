@@ -7,15 +7,35 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 import Home from './routes/Home.jsx'
 import Contact from './routes/Contact.jsx'
+import ErrorPage from './routes/ErrorPage.jsx'
+
+// const router = createBrowserRouter([
+//   {
+//     path: '/',
+//     element: <Home />,
+//   },
+//   {
+//     path: '/contact',
+//     element: <Contact />,
+//   },
+// ])
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <Home />,
-  },
-  {
-    path: '/contact',
-    element: <Contact />,
+    element: <App />,
+    // 3 - Página de erro
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        path: '/',
+        element: <Home />,
+      },
+      {
+        path: '/contact',
+        element: <Contact />,
+      },
+    ],
   },
 ])
 
