@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 
 // 1- Configurando Router
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 
 import Home from './routes/Home.jsx'
 import Contact from './routes/Contact.jsx'
@@ -37,10 +37,15 @@ const router = createBrowserRouter([
         element: <Contact />,
       },
 
-      // Nested routes - Identificador Único
+      // 5- Nested routes - Identificador Único
       {
         path: '/contact/:id',
         element: <ContactDetails />,
+      },
+      // 7- Navigate para páginas não existentes
+      {
+        path: '/oldcontact',
+        element: <Navigate to="/contact" />,
       },
     ],
   },
